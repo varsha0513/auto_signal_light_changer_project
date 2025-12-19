@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Dashboard - Traffic Control System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>🚦 Traffic Control Dashboard</h1>
+                <div class="user-info">
+                    <span id="userRole" class="user-role"></span>
+                    <span id="userName" class="user-name"></span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <main class="dashboard-main">
+            <div class="welcome-section">
+                <h2>Welcome, <span id="welcomeName"></span>!</h2>
+                <p>You are logged in as <strong id="welcomeRole"></strong></p>
+                <p class="timestamp">Login Time: <span id="loginTime"></span></p>
+            </div>
+            
+            <!-- Controller Dashboard -->
+            <div id="controllerDashboard" class="controller-dashboard" style="display: none;">
+                <div class="dashboard-header-section">
+                    <h2>🚦 Traffic Intersection Control Panel</h2>
+                    <p>Real-time monitoring of three lanes at the intersection</p>
+                </div>
+                
+                <div class="video-grid">
+                    <!-- Lane 1 Video Feed -->
+                    <div class="video-card">
+                        <div class="video-header">
+                            <h3>📹 Lane 1 - North Approach</h3>
+                            <span class="status-badge status-active">● LIVE</span>
+                        </div>
+                        <div class="video-container">
+                            <video id="video1" class="video-feed" autoplay muted loop playsinline>
+                                <source src="video3.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="video-overlay">
+                                <div class="video-info">
+                                    <span class="vehicle-count">Vehicles: <strong id="count1">0</strong></span>
+                                    <span class="people-count">People: <strong id="people1">0</strong></span>
+                                    <span class="traffic-status" id="status1">Predicting...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lane 2 Video Feed -->
+                    <div class="video-card">
+                        <div class="video-header">
+                            <h3>📹 Lane 2 - East Approach</h3>
+                            <span class="status-badge status-active">● LIVE</span>
+                        </div>
+                        <div class="video-container">
+                            <video id="video2" class="video-feed" autoplay muted loop playsinline>
+                                <source src="abulance4.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="video-overlay">
+                                <div class="video-info">
+                                    <span class="vehicle-count">Vehicles: <strong id="count2">0</strong></span>
+                                    <span class="people-count">People: <strong id="people2">0</strong></span>
+                                    <span class="traffic-status" id="status2">Predicting...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lane 3 Video Feed -->
+                    <div class="video-card">
+                        <div class="video-header">
+                            <h3>📹 Lane 3 - South Approach</h3>
+                            <span class="status-badge status-active">● LIVE</span>
+                        </div>
+                        <div class="video-container">
+                            <video id="video3" class="video-feed" autoplay muted loop playsinline>
+                                <source src="video1.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="video-overlay">
+                                <div class="video-info">
+                                    <span class="vehicle-count">Vehicles: <strong id="count3">0</strong></span>
+                                    <span class="people-count">People: <strong id="people3">0</strong></span>
+                                    <span class="traffic-status" id="status3">Predicting...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="control-panel">
+                    <div class="panel-card">
+                        <h3>🎛️ Traffic Light Status</h3>
+                        <div class="lights-container">
+                            <div class="light-indicator">
+                                <span class="light-label">Lane 1</span>
+                                <div class="traffic-light">
+                                    <div class="light red active" id="light1-red"></div>
+                                    <div class="light yellow" id="light1-yellow"></div>
+                                    <div class="light green" id="light1-green"></div>
+                                </div>
+                                <span class="timer" id="timer1">30s</span>
+                            </div>
+                            <div class="light-indicator">
+                                <span class="light-label">Lane 2</span>
+                                <div class="traffic-light">
+                                    <div class="light red" id="light2-red"></div>
+                                    <div class="light yellow" id="light2-yellow"></div>
+                                    <div class="light green active" id="light2-green"></div>
+                                </div>
+                                <span class="timer" id="timer2">45s</span>
+                            </div>
+                            <div class="light-indicator">
+                                <span class="light-label">Lane 3</span>
+                                <div class="traffic-light">
+                                    <div class="light red active" id="light3-red"></div>
+                                    <div class="light yellow" id="light3-yellow"></div>
+                                    <div class="light green" id="light3-green"></div>
+                                </div>
+                                <span class="timer" id="timer3">30s</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-card">
+                        <h3>📊 Traffic Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Vehicles</span>
+                                <span class="stat-value" id="totalVehicles">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Total People</span>
+                                <span class="stat-value" id="totalPeople">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">System Status</span>
+                                <span class="stat-value status-ok">● Operational</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Admin Dashboard -->
+            <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+                <div class="dashboard-content">
+                    <div class="info-card">
+                        <h3>🎯 Admin Dashboard</h3>
+                        <p>Admin dashboard will be designed later as per requirements.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

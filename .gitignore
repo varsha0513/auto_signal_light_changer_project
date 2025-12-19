@@ -1,0 +1,70 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+logs/
+
+# Node modules (if using npm)
+node_modules/
+
+# Large files (note: videos and models are included, but consider Git LFS)
+# Videos
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Models
+*.h5
+*.pt
+*.pth
+*.weights
+
+# Optional: Uncomment if using Git LFS for large files
+# Then use: git lfs track "*.mp4" "*.h5" "*.pt"
